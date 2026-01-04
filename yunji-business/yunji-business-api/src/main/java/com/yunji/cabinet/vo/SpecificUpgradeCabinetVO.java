@@ -1,0 +1,44 @@
+package com.yunji.cabinet.vo;
+
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+@Data
+public class SpecificUpgradeCabinetVO {
+
+    @ApiModelProperty("货柜ID")
+    private Long containerId;
+
+    @ApiModelProperty("货柜名称")
+    private String containerName;
+
+    @ApiModelProperty("网点名称")
+    private String siteName;
+
+    @ApiModelProperty("类型ID")
+    private Integer typeId;
+
+    @ApiModelProperty("货柜类型")
+    private String typeName;
+
+    @ApiModelProperty("状态 0-离线 1-在线")
+    private Integer onlineStatus;
+
+    @ApiModelProperty("代理名称")
+    private String agentName;
+
+    @ApiModelProperty("芯片类型")
+    private String chipType;
+
+    @ApiModelProperty("软件版本")
+    private String version;
+
+
+    public String getChipType() {
+        chipType = null;
+        if (version != null) {
+            chipType = (version.length() == 3) ? version : version.split("-")[3];
+        }
+        return chipType;
+    }
+}

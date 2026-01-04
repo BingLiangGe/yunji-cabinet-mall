@@ -1,0 +1,27 @@
+单表增删改查改为ORM
+多表连接查询：
+1 如果为名字而去连表改为单表ORM 比如：select a.*,b.belong_name from a inner join b where a.belong_id = b.belong_id
+  改为单表orm 然后数据层通过baseCache拿到belong name
+2 如果是统计查询并且连接到其他模块的表，移到聚合查询模块
+3 连表不涉及其他模块 改为 mybatis-plus-join形式去做  比如 订单头和订单明细
+4 聚合函数和动态列，直接用@select 注解写sql即可，这个比例很少，sql也很简单，反而ORM会写很多行(至少5行)，注解基本一行搞定，也很容易维护
+
+修改记录:
+1 belong.mapper 已经完成转orm
+2 agent.mapper 已经完成转orm
+3 stock.mapper 已经完成转orm
+
+关系表：删除del_flag 的有   t_staff_site(del_flag) t_container_site(del_flag) staff_notice(status)
+delete from staff_notice  where del_flag = 1;
+delete from t_staff_site where del_flag = 1;
+delete from t_container_site where status = 1;
+delete from staff_notice where status = 1;
+delete from t_agent_site where del_flag = 1;
+需要改掉sys_role的data_scope为2 走自定义数据权限
+
+delete from member where id in ( select a.id from (SELECT max( id ) id FROM member GROUP BY phone HAVING count( phone ) > 1)a)
+CREATE UNIQUE INDEX idx_unique_phone ON member(phone);
+
+目前发型没有走全局自动拼部门ID(belong_id)的
+1 所有通知消息相关的业务
+2 /container/trade/list /container/trade/export  佣金查询 佣金导出
